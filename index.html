@@ -8,27 +8,23 @@
 </head>
 <body>
     <header class="navbar">
-       <div class="tabs" id="categoryTabs">
-            <button class="tab active" data-category="all">全部</button>
-            <button class="tab" data-category="language">编程语言</button>
-            <button class="tab" data-category="compiler">编译器</button>
-            <button class="tab" data-category="ide">编辑器 / IDE</button>
+        <div class="container">
+            <h1>⚡ DevHub 下载中心</h1>
+            <p class="subtitle">全平台编程语言、运行环境与编译器官方直链聚合</p>
         </div>
-
     </header>
 
     <main class="container">
-        <!-- 控制栏：搜索、类型筛选、操作系统切换 -->
         <section class="controls">
-            <input type="text" id="searchInput" placeholder="🔍 搜索语言或编译器 (例如: Python, GCC, Rust)...">
-            
+            <input type="text" id="searchInput" placeholder="🔍 搜索语言、编译器或示例 (例如: Python, GCC, VS Code)...">
             <div class="filter-group">
                 <div class="tabs" id="categoryTabs">
                     <button class="tab active" data-category="all">全部</button>
                     <button class="tab" data-category="language">编程语言</button>
                     <button class="tab" data-category="compiler">编译器</button>
+                    <button class="tab" data-category="ide">编辑器 / IDE</button>
+                    <button class="tab" data-category="examples">📖 安装示例</button>
                 </div>
-
                 <div class="os-selector">
                     <span>目标系统：</span>
                     <select id="osSelect">
@@ -40,13 +36,10 @@
             </div>
         </section>
 
-        <!-- 卡片展示列表 -->
-        <section id="cardsGrid" class="cards-grid">
-            <!-- 内容将由 app.js 自动渲染 -->
-        </section>
+        <section id="cardsGrid" class="cards-grid"></section>
     </main>
+
     <script src="data.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
-

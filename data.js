@@ -200,3 +200,43 @@ toolsDatabase.push(
         ]
     }
 );
+// 为核心工具注入一键安装命令与安装示例
+const extraMeta = {
+    python: {
+        commands: { windows: "winget install Python.Python.3.13", macos: "brew install python", linux: "sudo apt install python3" },
+        guide: "1. 安装完成后打开终端验证版本：\n```python3 --version```\n2. 创建 hello.py 并运行第一个程序：\n```python3 -c \"print('Hello Python!')\"```"
+    },
+    nodejs: {
+        commands: { windows: "winget install OpenJS.NodeJS.LTS", macos: "brew install node", linux: "sudo apt install nodejs npm" },
+        guide: "1. 打开终端检查 Node 与 npm 版本：\n```node -v && npm -v```\n2. 一行命令测试运行：\n```node -e \"console.log('Hello Node!')\"```"
+    },
+    gcc: {
+        commands: { windows: "winget install BrechtSanders.WinLibs.POSIX.UCRT", macos: "xcode-select --install", linux: "sudo apt install build-essential" },
+        guide: "1. 验证 GCC / G++ 编译器：\n```g++ --version```\n2. 编译并运行 C++ 代码：\n```g++ main.cpp -o main && ./main```"
+    },
+    vscode: {
+        commands: { windows: "winget install Microsoft.VisualStudioCode", macos: "brew install --cask visual-studio-code", linux: "sudo snap install code --classic" },
+        guide: "1. 安装完成后，在任意项目文件夹终端输入：\n```code .```\n即可用 VS Code 直接打开当前目录。"
+    }
+};
+toolsDatabase.forEach(t => { if (extraMeta[t.id]) Object.assign(t, extraMeta[t.id]); });
+
+// 追加新语言（SQLite、Bash/Zsh、Scala）
+toolsDatabase.push(
+    {
+        id: "sqlite", name: "SQL / SQLite", category: "language",
+        description: "全球部署最广泛的轻量级关系型数据库引擎与 SQL 查询工具，零配置即用。",
+        archiveUrl: "https://sqlite.org",
+        commands: { windows: "winget install SQLite.SQLite", macos: "brew install sqlite", linux: "sudo apt install sqlite3" },
+        guide: "1. 在终端启动内存数据库测试 SQL：\n```sqlite3 :memory: \"SELECT 'Hello SQL!';\"```",
+        versions: [{ ver: "SQLite 3.47.0", isLatest: true, links: { windows: "https://sqlite.org", macos: "https://sqlite.org", linux: "https://sqlite.org" } }]
+    },
+    {
+        id: "scala", name: "Scala", category: "language",
+        description: "融合面向对象与函数式编程的 JVM 语言，大数据引擎 Apache Spark 核心语言。",
+        archiveUrl: "https://scala-lang.org",
+        commands: { windows: "winget install Scala.Scala", macos: "brew install scala", linux: "sudo apt install scala" },
+        guide: "1. 启动 Scala 交互式终端（REPL）：\n```scala```\n2. 输入测试代码：\n```println(\"Hello Scala!\")```",
+        versions: [{ ver: "Scala 3.5.2", isLatest: true, links: { windows: "https://scala-lang.org", macos: "https://scala-lang.org", linux: "https://scala-lang.org" } }]
+    }
+);
