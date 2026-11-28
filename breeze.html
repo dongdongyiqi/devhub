@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清风系统 Project Breeze - 原生 macOS 硬件遥测与进程清理中控台</title>
+    <style>
+        :root { --bg: #050811; --card: #0f172a; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #1e293b; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .nav { display: flex; justify-content: space-between; align-items: center; max-width: 1000px; margin: 0 auto; padding: 20px; border-bottom: 1px solid var(--border); }
+        .nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
+        .nav a:hover { color: var(--accent); }
+        .hero { text-align: center; padding: 70px 20px 50px; max-width: 800px; margin: 0 auto; }
+        .tag { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .hero h1 { font-size: 2.8rem; letter-spacing: -0.5px; margin-bottom: 16px; background: linear-gradient(135deg, #ffffff 0%, #38bdf8 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 32px; }
+        .btn-main { display: inline-block; background: #0284c7; color: white; padding: 14px 32px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 1.05rem; transition: 0.2s; box-shadow: 0 0 25px rgba(2, 132, 199, 0.4); }
+        .btn-main:hover { background: #0369a1; transform: translateY(-2px); }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 60px; }
+        .f-card { background: var(--card); border: 1px solid var(--border); padding: 24px; border-radius: 14px; }
+        .f-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #e2e8f0; }
+        .f-card p { font-size: 0.9rem; color: var(--muted); }
+        .versions-title { font-size: 1.5rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .v-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 60px; }
+        .v-item { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); padding: 20px 24px; border-radius: 12px; flex-wrap: wrap; gap: 15px; }
+        .v-info h4 { font-size: 1.15rem; margin-bottom: 4px; }
+        .v-badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin-left: 8px; vertical-align: middle; }
+        .v-latest { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .v-old { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+        .v-info p { color: var(--muted); font-size: 0.9rem; }
+        .v-btn { padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.2s; }
+        .v-btn:hover { background: var(--accent); color: #050811; }
+        footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 40px 20px; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <strong style="font-size: 1.1rem;">🍃 清风计划 Project Breeze</strong>
+        <a href="index.html">← 返回 DevHub 下载中心</a>
+    </nav>
+
+    <section class="hero">
+        <span class="tag">✨ 独立开发者 dongdongyiqi 原创 macOS 原生工具</span>
+        <h1>清风系统 Project Breeze</h1>
+        <p>专为 macOS 打造的四维硬件实时遥测、AppleSMC 物理风扇温控与内核级冗余进程清理中控台。</p>
+        <a href="https://github.com/dongdongyiqi/breeze-cleaner-macos/releases" target="_blank" class="btn-main">⬇ 下载最新 v3.0.1 终极中控台 (macOS)</a>
+    </section>
+
+    <main class="container">
+        <div class="features">
+            <div class="f-card">
+                <h3>🌡️ 四维硬件遥测</h3>
+                <p>毫秒级监控 CPU 温度、实时负载百分比、物理内存占用与磁盘剩余空间。</p>
+            </div>
+            <div class="f-card">
+                <h3>🌀 SMC 物理风扇控制</h3>
+                <p>读取真实风扇转速(RPM),支持一键手动滑动调节散热风速，压制高负载发热。</p>
+            </div>
+            <div class="f-card">
+                <h3>🛡️ 清风雷达进程巡检</h3>
+                <p>底层遍历第三方进程，自动跳过苹果核心系统服务，支持一键放行与动态白名单记忆。</p>
+            </div>
+            <div class="f-card">
+                <h3>🌐 中英双语与安全保护</h3>
+                <p>原生支持中英文界面实时切换，内置独立代码签名与防锁死安全退出机制。</p>
+            </div>
+        </div>
+
+        <h2 class="versions-title">🕰️ 版本演进与历代归档</h2>
+        <div class="v-list">
+            <div class="v-item">
+                <div class="v-info">
+                    <h4>v3.0.1 终极中控台版 <span class="v-badge v-latest">最新推荐</span></h4>
+                    <p>完整原生图形界面、四维硬件遥测仪表盘、手动风扇转速调节、独立代码签名。</p>
+                </div>
+                <a href="https://github.com/dongdongyiqi/breeze-cleaner-macos/releases/tag/v3.0.1" target="_blank" class="v-btn">前往下载 v3.0.1 ↗</a>
+            </div>
+
+            <div class="v-item">
+                <div class="v-info">
+                    <h4>v2.1 菜单栏悬浮窗版 <span class="v-badge v-old">历史版本</span></h4>
+                    <p>常驻 macOS 顶部状态栏，支持对单个第三方进程独立点击“放行”或“清理”，带动态白名单。</p>
+                </div>
+                <a href="https://github.com/dongdongyiqi/breeze-cleaner-macos/releases/tag/v2.1.0" target="_blank" class="v-btn">查看仓库 v2.1 ↗</a>
+            </div>
+
+            <div class="v-item">
+                <div class="v-info">
+                    <h4>v1.0 C++ 底层命令行硬核版 <span class="v-badge v-old">初代原型</span></h4>
+                    <p>基于 libproc.h 与 SIGKILL 的纯 C++ 守护雷达，每 5 秒全盘巡检并调用 AppleScript 弹窗确认。</p>
+                </div>
+                <a href="https://github.com/dongdongyiqi/breeze-cleaner-macos/releases/tag/v1.0.0" target="_blank" class="v-btn">查看仓库 v1.0 ↗</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Designed & Built by <strong>dongdongyiqi</strong> · 独立开发原创作品
+    </footer>
+</body>
+</html>
